@@ -1,0 +1,5 @@
+TestResults/
+dist/
+*.nupkg
+.DS_Store
+Thumbs.db

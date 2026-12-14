@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+  <ViewDefinitions>
+
+    <View>
+      <Name>RepoSync.Status</Name>
+      <ViewSelectedBy>
+        <TypeName>RepoSync.Status</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Repo</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Branch</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Ahead</Label><Width>5</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Behind</Label><Width>6</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Staged</Label><Width>6</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Modified</Label><Width>8</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Untracked</Label><Width>9</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>LastCommit</Label><Width>16</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Notes</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem><PropertyName>Repo</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Branch</PropertyName></TableColumnItem>
+              <TableColumnItem><ScriptBlock>if ($null -eq $_.Ahead) { '-' } else { $_.Ahead }</ScriptBlock></TableColumnItem>
+              <TableColumnItem><ScriptBlock>if ($null -eq $_.Behind) { '-' } else { $_.Behind }</ScriptBlock></TableColumnItem>
+              <TableColumnItem><PropertyName>Staged</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Modified</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Untracked</PropertyName></TableColumnItem>
+              <TableColumnItem><ScriptBlock>if ($_.LastCommit) { $_.LastCommit.ToString('yyyy-MM-dd HH:mm') }</ScriptBlock></TableColumnItem>
+              <TableColumnItem>
+                <ScriptBlock>
+                  $notes = @()
+                  if ($_.Error) { $notes += $_.Error }
+                  if ($_.Conflicts -gt 0) { $notes += "$($_.Conflicts) conflict(s)" }
+                  if (-not $_.Error -and -not $_.Upstream -and $_.Branch -ne '(detached)') { $notes += 'no upstream' }
+                  $notes -join '; '
+                </ScriptBlock>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+
+    <View>
+      <Name>RepoSync.SyncResult</Name>
+      <ViewSelectedBy>
+        <TypeName>RepoSync.SyncResult</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Repo</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Branch</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Status</Label><Width>8</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Commits</Label><Width>7</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Message</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem><PropertyName>Repo</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Branch</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Status</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Commits</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Message</PropertyName></TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+
+    <View>
+      <Name>RepoSync.Change</Name>
+      <ViewSelectedBy>
+        <TypeName>RepoSync.Change</TypeName>
+      </ViewSelectedBy>
+      <GroupBy>
+        <PropertyName>Repo</PropertyName>
+        <Label>Repo</Label>
+      </GroupBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>State</Label><Width>9</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Change</Label><Width>11</Width></TableColumnHeader>
+          <TableColumnHeader><Label>File</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem><PropertyName>State</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Change</PropertyName></TableColumnItem>
+              <TableColumnItem>
+                <ScriptBlock>if ($_.OriginalFile) { "$($_.OriginalFile) -> $($_.File)" } else { $_.File }</ScriptBlock>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+
+    <View>
+      <Name>RepoSync.IgnoreSuggestion</Name>
+      <ViewSelectedBy>
+        <TypeName>RepoSync.IgnoreSuggestion</TypeName>
+      </ViewSelectedBy>
+      <GroupBy>
+        <PropertyName>Repo</PropertyName>
+        <Label>Repo</Label>
+      </GroupBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Suggestion</Label><Width>10</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Pattern</Label><Width>16</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Files</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem><PropertyName>Suggestion</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Pattern</PropertyName></TableColumnItem>
+              <TableColumnItem>
+                <ScriptBlock>
+                  $files = @($_.Files)
+                  if ($files.Count -le 3) { $files -join ', ' }
+                  else { ($files[0..2] -join ', ') + " (+$($files.Count - 3) more)" }
+                </ScriptBlock>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+
+  </ViewDefinitions>
+</Configuration>
