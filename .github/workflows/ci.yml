@@ -20,8 +20,8 @@ jobs:
             shell: powershell
           - os: ubuntu-latest
             shell: pwsh
-          - os: macos-latest
-            shell: pwsh
+          # macOS runs only in the release workflow: its runners often wait in
+          # the queue for a long time, which would hold every push.
     steps:
       - uses: actions/checkout@v5
 
