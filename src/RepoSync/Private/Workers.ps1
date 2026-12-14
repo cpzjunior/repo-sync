@@ -156,18 +156,23 @@ $script:SyncWorker = {
 $script:ChangesWorker = {
     param($Repo, $Options)
 
-    $result = [ordered]@{
-        Repo    = $Repo.Name
-        Path    = $Repo.Path
-        Entries = @()
-        Error   = $null
-    }
+    # Plain variables and a literal [pscustomobject]: assigning an array to a
+    # key of an [ordered] dictionary fails on Windows PowerShell 5.1 with
+    # "Argument types do not match".
+    $entries = @()
+    $errorMessage = $null
     try {
         $info = Get-GitStatusInfo -Path $Repo.Path -ExpandDirectories:([bool]$Options.ExpandDirectories)
-        $result.Entries = @($info.Entries)
+        $entries = $info.Entries.ToArray()
     }
     catch {
-        $result.Error = $_.Exception.Message
+        $errorMessage = $_.Exception.Message
     }
-    [pscustomobject]$result
+
+    [pscustomobject]@{
+        Repo    = $Repo.Name
+        Path    = $Repo.Path
+        Entries = $entries
+        Error   = $errorMessage
+    }
 }

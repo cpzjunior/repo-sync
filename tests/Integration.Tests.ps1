@@ -37,9 +37,15 @@ BeforeAll {
         if ($LASTEXITCODE -ne 0) { throw "git clone failed: $Path" }
     }
 
-    $remote = Join-Path $TestDrive 'remote.git'
-    $seed = Join-Path $TestDrive 'seed'
-    $root = Join-Path $TestDrive 'repos'
+    # Not $TestDrive: Pester deletes files created inside each Describe when it
+    # ends, which would undo git fetches (refs, objects) between test blocks and
+    # fails on the read-only files git creates on Windows.
+    $base = Join-Path ([System.IO.Path]::GetTempPath()) ('reposync-tests-' + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $base | Out-Null
+
+    $remote = Join-Path $base 'remote.git'
+    $seed = Join-Path $base 'seed'
+    $root = Join-Path $base 'repos'
 
     New-Item -ItemType Directory -Path $remote, $root | Out-Null
     Invoke-TestGit $remote init --quiet --bare -b main | Out-Null
@@ -78,6 +84,10 @@ BeforeAll {
 
 AfterAll {
     Remove-Module RepoSync -ErrorAction SilentlyContinue
+    if ($base -and (Test-Path -LiteralPath $base)) {
+        # git marks object files read-only on Windows; -Force removes them anyway.
+        Remove-Item -LiteralPath $base -Recurse -Force -ErrorAction SilentlyContinue
+    }
 }
 
 Describe 'Repository discovery' {
@@ -201,7 +211,7 @@ Describe 'Sync-Repo' {
 
     Context 'diverged and dirty repositories' {
         BeforeAll {
-            $other = Join-Path $TestDrive 'other'
+            $other = Join-Path $base 'other'
             New-Item -ItemType Directory -Path $other | Out-Null
             New-TestClone -Remote $remote -Path (Join-Path $other 'diverged')
             New-TestClone -Remote $remote -Path (Join-Path $other 'dirty')

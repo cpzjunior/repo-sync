@@ -44,8 +44,8 @@ function Find-GitRepository {
         [string[]]$Exclude
     )
 
-    $isWindows = $env:OS -eq 'Windows_NT'
-    $comparer = if ($isWindows) { [System.StringComparer]::OrdinalIgnoreCase } else { [System.StringComparer]::Ordinal }
+    $onWindows = $env:OS -eq 'Windows_NT'
+    $comparer = if ($onWindows) { [System.StringComparer]::OrdinalIgnoreCase } else { [System.StringComparer]::Ordinal }
     $seen = New-Object 'System.Collections.Generic.HashSet[string]' -ArgumentList $comparer
     $found = New-Object System.Collections.Generic.List[object]
 

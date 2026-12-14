@@ -23,7 +23,7 @@ jobs:
           - os: macos-latest
             shell: pwsh
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Test (PowerShell 7)
         if: matrix.shell == 'pwsh'
@@ -37,7 +37,7 @@ jobs:
 
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: test-results-${{ matrix.os }}-${{ matrix.shell }}
           path: TestResults/
