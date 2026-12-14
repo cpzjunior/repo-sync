@@ -26,7 +26,7 @@ From the source code:
 
 ```powershell
 git clone https://github.com/cpzjunior/repo-sync.git
-Import-Module ./repo-sync/RepoSync
+Import-Module ./repo-sync/src/RepoSync
 ```
 
 ## Repository Discovery
@@ -180,7 +180,7 @@ Run the static analysis (PSScriptAnalyzer) and the tests (Pester) from the repos
 
 ## Releases
 
-Versions are published by creating a tag that matches the `ModuleVersion` field of `RepoSync/RepoSync.psd1`:
+Versions are published by creating a tag that matches the `ModuleVersion` field of `src/RepoSync/RepoSync.psd1`:
 
 ```bash
 git tag v0.1.0

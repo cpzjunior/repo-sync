@@ -1,10 +1,10 @@
 # InModuleScope below needs the module loaded during discovery too.
 BeforeDiscovery {
-    Import-Module ([System.IO.Path]::Combine($PSScriptRoot, '..', 'RepoSync', 'RepoSync.psd1')) -Force
+    Import-Module ([System.IO.Path]::Combine($PSScriptRoot, '..', 'src', 'RepoSync', 'RepoSync.psd1')) -Force
 }
 
 BeforeAll {
-    Import-Module ([System.IO.Path]::Combine($PSScriptRoot, '..', 'RepoSync', 'RepoSync.psd1')) -Force
+    Import-Module ([System.IO.Path]::Combine($PSScriptRoot, '..', 'src', 'RepoSync', 'RepoSync.psd1')) -Force
 }
 
 AfterAll {
@@ -18,7 +18,7 @@ Describe 'Module' {
     }
 
     It 'has a valid manifest' {
-        $manifest = Test-ModuleManifest -Path ([System.IO.Path]::Combine($PSScriptRoot, '..', 'RepoSync', 'RepoSync.psd1'))
+        $manifest = Test-ModuleManifest -Path ([System.IO.Path]::Combine($PSScriptRoot, '..', 'src', 'RepoSync', 'RepoSync.psd1'))
         $manifest.Name | Should -Be 'RepoSync'
     }
 

@@ -1,7 +1,7 @@
 name: Release
 
 # Push a tag like v0.1.0 to test, publish to the PowerShell Gallery and
-# create a GitHub release. The tag must match ModuleVersion in RepoSync.psd1.
+# create a GitHub release. The tag must match ModuleVersion in src/RepoSync/RepoSync.psd1.
 # Publishing needs the repository secret PSGALLERY_API_KEY; without it the
 # gallery step is skipped and only the GitHub release is created.
 
@@ -21,10 +21,10 @@ jobs:
       - name: Check version
         shell: pwsh
         run: |
-          $manifest = Import-PowerShellDataFile ./RepoSync/RepoSync.psd1
+          $manifest = Import-PowerShellDataFile ./src/RepoSync/RepoSync.psd1
           $tag = '${{ github.ref_name }}'.TrimStart('v')
           if ($manifest.ModuleVersion -ne $tag) {
-            throw "Tag v$tag does not match ModuleVersion $($manifest.ModuleVersion) in RepoSync.psd1"
+            throw "Tag v$tag does not match ModuleVersion $($manifest.ModuleVersion) in src/RepoSync/RepoSync.psd1"
           }
 
       - name: Test
@@ -40,13 +40,13 @@ jobs:
             Write-Host '::warning::PSGALLERY_API_KEY is not set; skipping PowerShell Gallery publish.'
             exit 0
           }
-          Publish-PSResource -Path ./RepoSync -Repository PSGallery -ApiKey $env:PSGALLERY_API_KEY
+          Publish-PSResource -Path ./src/RepoSync -Repository PSGallery -ApiKey $env:PSGALLERY_API_KEY
 
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p dist
-          cp LICENSE README.md RepoSync/
-          (cd RepoSync && zip -r "../dist/RepoSync-${GITHUB_REF_NAME}.zip" .)
+          cp LICENSE README.md src/RepoSync/
+          (cd src/RepoSync && zip -r "../../dist/RepoSync-${GITHUB_REF_NAME}.zip" .)
           gh release create "$GITHUB_REF_NAME" "dist/RepoSync-${GITHUB_REF_NAME}.zip" --title "$GITHUB_REF_NAME" --generate-notes

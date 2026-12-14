@@ -27,7 +27,7 @@ if (-not $SkipAnalyzer) {
     if (-not (Get-Module -ListAvailable -Name PSScriptAnalyzer)) {
         Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser
     }
-    $issues = Invoke-ScriptAnalyzer -Path (Join-Path $repoRoot 'RepoSync') -Recurse `
+    $issues = Invoke-ScriptAnalyzer -Path (Join-Path $repoRoot 'src' | Join-Path -ChildPath 'RepoSync') -Recurse `
         -Settings (Join-Path $repoRoot 'PSScriptAnalyzerSettings.psd1')
     if ($issues) {
         $issues | Format-Table -AutoSize | Out-String | Write-Host

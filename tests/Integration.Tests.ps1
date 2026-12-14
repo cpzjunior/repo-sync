@@ -1,7 +1,7 @@
 # End-to-end tests against real (temporary) Git repositories. Requires git >= 2.28.
 
 BeforeAll {
-    Import-Module ([System.IO.Path]::Combine($PSScriptRoot, '..', 'RepoSync', 'RepoSync.psd1')) -Force
+    Import-Module ([System.IO.Path]::Combine($PSScriptRoot, '..', 'src', 'RepoSync', 'RepoSync.psd1')) -Force
 
     $env:GIT_AUTHOR_NAME = 'RepoSync Tests'
     $env:GIT_AUTHOR_EMAIL = 'tests@example.com'

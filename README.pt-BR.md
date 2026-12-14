@@ -26,7 +26,7 @@ A partir do código-fonte:
 
 ```powershell
 git clone https://github.com/cpzjunior/repo-sync.git
-Import-Module ./repo-sync/RepoSync
+Import-Module ./repo-sync/src/RepoSync
 ```
 
 ## Localização dos Repositórios
@@ -180,7 +180,7 @@ Execute a análise estática (PSScriptAnalyzer) e os testes (Pester) a partir da
 
 ## Publicação de Versões
 
-As versões são publicadas por meio da criação de uma tag correspondente ao campo `ModuleVersion` de `RepoSync/RepoSync.psd1`:
+As versões são publicadas por meio da criação de uma tag correspondente ao campo `ModuleVersion` de `src/RepoSync/RepoSync.psd1`:
 
 ```bash
 git tag v0.1.0
