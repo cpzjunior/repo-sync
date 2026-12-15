@@ -234,6 +234,21 @@ Get-RepoChanges -SuggestIgnore | Where-Object Suggestion -eq Ignore |
 
 A documentação completa de cada comando está disponível por meio de `Get-Help <comando> -Full`.
 
+## Plugin para o Claude Code
+
+O repositório também é um marketplace de plugins do [Claude Code](https://code.claude.com). O plugin `reposync` ensina o Claude a usar o módulo: ele lê o status de todos os repositórios, executa o pull com as mesmas regras de fast-forward, explica os pulls que falharam antes de alterar qualquer coisa e analisa os arquivos não rastreados para sugerir entradas no `.gitignore`. O módulo deve estar instalado conforme descrito acima.
+
+Em uma sessão do Claude Code:
+
+```
+/plugin marketplace add cpzjunior/repo-sync
+/plugin install reposync@cpzjunior
+```
+
+A partir daí, pedidos como "quais repositórios estão desatualizados?", "atualiza todos os meus repositórios" ou "o que eu esqueci de commitar?" utilizam o módulo. A skill também pode ser chamada diretamente com `/reposync:repos`.
+
+O Claude pede confirmação antes de fazer merge ou rebase, alterar um `.gitignore`, criar commits ou executar push. Em máquinas sem chave SSH do GitHub, defina `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` antes de adicionar o marketplace. As atualizações são recebidas com `/plugin marketplace update cpzjunior`, ou automaticamente quando a atualização automática é ativada para o marketplace em **Marketplaces**, no `/plugin`.
+
 ## Executando os Testes
 
 Execute a análise estática (PSScriptAnalyzer) e os testes (Pester) a partir da raiz do repositório:

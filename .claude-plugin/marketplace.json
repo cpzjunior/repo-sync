@@ -1,0 +1,14 @@
+{
+  "name": "cpzjunior",
+  "description": "Claude Code plugins by Carlos Zanoveli",
+  "owner": {
+    "name": "Carlos Zanoveli"
+  },
+  "plugins": [
+    {
+      "name": "reposync",
+      "source": "./plugins/reposync",
+      "description": "Check, update and clean up many local Git repositories at once with the RepoSync PowerShell module"
+    }
+  ]
+}
