@@ -39,6 +39,11 @@ function Get-RepoStatus {
         Status of every repository below the current folder.
 
     .EXAMPLE
+        rs -f
+
+        Same as Get-RepoStatus -Fetch, using the command and parameter aliases.
+
+    .EXAMPLE
         Get-RepoStatus -Fetch | Where-Object Behind -gt 0
 
         Repositories that have new commits on the server.
@@ -49,12 +54,14 @@ function Get-RepoStatus {
         Repositories with any local change, including untracked files.
     #>
     [CmdletBinding()]
+    [Alias('rs')]
     [OutputType('RepoSync.Status')]
     param(
         [Parameter(Position = 0, ValueFromPipeline, ValueFromPipelineByPropertyName)]
         [Alias('FullName')]
         [string[]]$Path,
 
+        [Alias('d')]
         [ValidateRange(0, 10)]
         [int]$Depth = 1,
 
@@ -62,6 +69,7 @@ function Get-RepoStatus {
 
         [string[]]$Exclude,
 
+        [Alias('f')]
         [switch]$Fetch,
 
         [ValidateRange(1, 64)]

@@ -13,8 +13,29 @@ AfterAll {
 
 Describe 'Module' {
     It 'exports exactly the public commands' {
-        $commands = (Get-Command -Module RepoSync).Name | Sort-Object
+        $commands = (Get-Command -Module RepoSync -CommandType Function).Name | Sort-Object
         $commands | Should -Be @('Get-RepoChanges', 'Get-RepoStatus', 'Sync-Repo')
+    }
+
+    It 'exports short aliases for the commands' {
+        (Get-Alias -Name rs).ResolvedCommandName | Should -Be 'Get-RepoStatus'
+        (Get-Alias -Name rsp).ResolvedCommandName | Should -Be 'Sync-Repo'
+        (Get-Alias -Name rsc).ResolvedCommandName | Should -Be 'Get-RepoChanges'
+    }
+
+    It 'has one-letter aliases for common parameters' {
+        $status = (Get-Command Get-RepoStatus).Parameters
+        $status['Fetch'].Aliases | Should -Contain 'f'
+        $status['Depth'].Aliases | Should -Contain 'd'
+        (Get-Command Sync-Repo).Parameters['Depth'].Aliases | Should -Contain 'd'
+
+        $changes = (Get-Command Get-RepoChanges).Parameters
+        $changes['Staged'].Aliases | Should -Contain 's'
+        $changes['Modified'].Aliases | Should -Contain 'm'
+        $changes['Untracked'].Aliases | Should -Contain 'u'
+        $changes['Conflicts'].Aliases | Should -Contain 'c'
+        $changes['ExpandDirectories'].Aliases | Should -Contain 'e'
+        $changes['SuggestIgnore'].Aliases | Should -Contain 'i'
     }
 
     It 'has a valid manifest' {

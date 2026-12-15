@@ -169,6 +169,13 @@ Describe 'Get-RepoChanges' {
         $changes.Repo | Select-Object -Unique | Should -Be 'gamma'
     }
 
+    It 'works through the short aliases' {
+        (rsc -Path $root -u).File | Sort-Object | Should -Be @('App.csproj.user', 'bin/', 'notes.txt')
+        (rsc -Path $root -u -e).File | Should -Contain 'bin/app.dll'
+        (rsc -Path $root -i | Where-Object Suggestion -eq 'Review').Files | Should -Be 'notes.txt'
+        (rs -Path $root -d 2).Repo | Should -Contain 'group/delta'
+    }
+
     It 'expands untracked folders on request' {
         $changes = Get-RepoChanges -Path $root -Untracked -ExpandDirectories
         $changes.File | Should -Contain 'bin/app.dll'

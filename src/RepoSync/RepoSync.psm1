@@ -16,4 +16,4 @@ if (-not (Get-Command -Name git -CommandType Application -ErrorAction SilentlyCo
     Write-Warning 'RepoSync: git was not found in PATH. Install Git (https://git-scm.com) before using this module.'
 }
 
-Export-ModuleMember -Function $publicFiles.BaseName
+Export-ModuleMember -Function $publicFiles.BaseName -Alias 'rs', 'rsp', 'rsc'

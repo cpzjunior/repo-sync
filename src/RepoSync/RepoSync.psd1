@@ -11,7 +11,7 @@
     FunctionsToExport    = @('Get-RepoStatus', 'Sync-Repo', 'Get-RepoChanges')
     CmdletsToExport      = @()
     VariablesToExport    = @()
-    AliasesToExport      = @()
+    AliasesToExport      = @('rs', 'rsp', 'rsc')
     PrivateData          = @{
         PSData = @{
             Tags         = @('git', 'repository', 'multi-repo', 'pull', 'sync', 'status', 'untracked', 'gitignore',

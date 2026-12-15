@@ -53,6 +53,11 @@ function Get-RepoChanges {
         Everything that was neither added nor ignored, in every repository.
 
     .EXAMPLE
+        rsc -u
+
+        Same as Get-RepoChanges -Untracked, using the command and parameter aliases.
+
+    .EXAMPLE
         Get-RepoChanges -SuggestIgnore
 
         Which untracked files look like build output and which look like work.
@@ -64,6 +69,7 @@ function Get-RepoChanges {
         Appends the suggested patterns to each repository's .gitignore.
     #>
     [CmdletBinding(DefaultParameterSetName = 'List')]
+    [Alias('rsc')]
     [OutputType('RepoSync.Change', ParameterSetName = 'List')]
     [OutputType('RepoSync.IgnoreSuggestion', ParameterSetName = 'Suggest')]
     param(
@@ -71,6 +77,7 @@ function Get-RepoChanges {
         [Alias('FullName')]
         [string[]]$Path,
 
+        [Alias('d')]
         [ValidateRange(0, 10)]
         [int]$Depth = 1,
 
@@ -79,20 +86,26 @@ function Get-RepoChanges {
         [string[]]$Exclude,
 
         [Parameter(ParameterSetName = 'List')]
+        [Alias('s')]
         [switch]$Staged,
 
         [Parameter(ParameterSetName = 'List')]
+        [Alias('m')]
         [switch]$Modified,
 
         [Parameter(ParameterSetName = 'List')]
+        [Alias('u')]
         [switch]$Untracked,
 
         [Parameter(ParameterSetName = 'List')]
+        [Alias('c')]
         [switch]$Conflicts,
 
+        [Alias('e')]
         [switch]$ExpandDirectories,
 
         [Parameter(ParameterSetName = 'Suggest', Mandatory)]
+        [Alias('i')]
         [switch]$SuggestIgnore,
 
         [ValidateRange(1, 64)]

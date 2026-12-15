@@ -55,6 +55,33 @@ $env:REPOSYNC_PATH = "$HOME\source\repos"
 | `-Exclude` | Wildcard patterns; repositories whose name matches are ignored. | none |
 | `-ThrottleLimit` | Number of repositories processed simultaneously. | `8` |
 
+### Aliases
+
+Every command has a short alias, and the most frequent parameters have one-letter aliases:
+
+| Alias | Command |
+|---|---|
+| `rs` | `Get-RepoStatus` |
+| `rsp` | `Sync-Repo` |
+| `rsc` | `Get-RepoChanges` |
+
+| Alias | Parameter | Commands |
+|---|---|---|
+| `-d` | `-Depth` | all |
+| `-f` | `-Fetch` | `Get-RepoStatus` |
+| `-s` / `-m` / `-u` / `-c` | `-Staged` / `-Modified` / `-Untracked` / `-Conflicts` | `Get-RepoChanges` |
+| `-e` | `-ExpandDirectories` | `Get-RepoChanges` |
+| `-i` | `-SuggestIgnore` | `Get-RepoChanges` |
+
+Combined with `REPOSYNC_PATH`, the daily commands are reduced to:
+
+```powershell
+rs -f        # Get-RepoStatus -Fetch
+rsp          # Sync-Repo
+rsc -u       # Get-RepoChanges -Untracked
+rsc -i       # Get-RepoChanges -SuggestIgnore
+```
+
 ## Commands
 
 ### `Get-RepoStatus`

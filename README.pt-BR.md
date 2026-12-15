@@ -55,6 +55,33 @@ $env:REPOSYNC_PATH = "$HOME\source\repos"
 | `-Exclude` | Padrões curinga; os repositórios cujo nome corresponde são ignorados. | nenhum |
 | `-ThrottleLimit` | Quantidade de repositórios processados simultaneamente. | `8` |
 
+### Aliases
+
+Todos os comandos possuem um alias curto, e os parâmetros mais frequentes possuem aliases de uma letra:
+
+| Alias | Comando |
+|---|---|
+| `rs` | `Get-RepoStatus` |
+| `rsp` | `Sync-Repo` |
+| `rsc` | `Get-RepoChanges` |
+
+| Alias | Parâmetro | Comandos |
+|---|---|---|
+| `-d` | `-Depth` | todos |
+| `-f` | `-Fetch` | `Get-RepoStatus` |
+| `-s` / `-m` / `-u` / `-c` | `-Staged` / `-Modified` / `-Untracked` / `-Conflicts` | `Get-RepoChanges` |
+| `-e` | `-ExpandDirectories` | `Get-RepoChanges` |
+| `-i` | `-SuggestIgnore` | `Get-RepoChanges` |
+
+Em conjunto com a `REPOSYNC_PATH`, os comandos do dia a dia ficam reduzidos a:
+
+```powershell
+rs -f        # Get-RepoStatus -Fetch
+rsp          # Sync-Repo
+rsc -u       # Get-RepoChanges -Untracked
+rsc -i       # Get-RepoChanges -SuggestIgnore
+```
+
 ## Comandos
 
 ### `Get-RepoStatus`

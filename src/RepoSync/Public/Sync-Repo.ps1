@@ -55,6 +55,11 @@ function Sync-Repo {
         Pulls every repository below the current folder.
 
     .EXAMPLE
+        rsp
+
+        Same as Sync-Repo, using the command alias.
+
+    .EXAMPLE
         Get-RepoStatus -Fetch | Where-Object Behind -gt 0 | Sync-Repo
 
         Pulls only the repositories that are behind.
@@ -65,12 +70,14 @@ function Sync-Repo {
         Shows which repositories would be pulled.
     #>
     [CmdletBinding(SupportsShouldProcess)]
+    [Alias('rsp')]
     [OutputType('RepoSync.SyncResult')]
     param(
         [Parameter(Position = 0, ValueFromPipeline, ValueFromPipelineByPropertyName)]
         [Alias('FullName')]
         [string[]]$Path,
 
+        [Alias('d')]
         [ValidateRange(0, 10)]
         [int]$Depth = 1,
 
