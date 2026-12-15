@@ -1,6 +1,6 @@
 @{
     RootModule           = 'RepoSync.psm1'
-    ModuleVersion        = '0.1.0'
+    ModuleVersion        = '1.0.0'
     GUID                 = 'f44bb76d-0191-4caa-8e69-8079a72a629b'
     Author               = 'Carlos Zanoveli'
     Copyright            = '(c) 2026 Carlos Zanoveli. Licensed under the MIT License.'

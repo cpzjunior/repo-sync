@@ -210,8 +210,8 @@ Execute a análise estática (PSScriptAnalyzer) e os testes (Pester) a partir da
 As versões são publicadas por meio da criação de uma tag correspondente ao campo `ModuleVersion` de `src/RepoSync/RepoSync.psd1`:
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
 O workflow de release executa os testes, publica o módulo no PowerShell Gallery e cria o release correspondente no GitHub. A publicação no PowerShell Gallery requer o secret `PSGALLERY_API_KEY` no repositório.
