@@ -3,7 +3,7 @@
 
 # Contributing
 
-Thank you for your interest in contributing to repo-sync!
+Thank you for your interest in contributing to Repo Sync!
 
 Any contribution that adds value to the project is welcome.
 

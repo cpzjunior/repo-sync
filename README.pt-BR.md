@@ -1,7 +1,7 @@
 | 🇺🇸 [en](README.md) | 🇧🇷 [pt-BR](README.pt-BR.md) |
 |---|---|
 
-# repo-sync
+# Repo Sync
 
 Um módulo PowerShell para gerenciar vários repositórios Git de uma vez: visão geral do status, pull em lote seguro e detecção de arquivos que não foram commitados nem ignorados.
 
@@ -16,17 +16,54 @@ O módulo não possui dependências além do Git e é executado no Windows Power
 
 ## Instalação
 
-Pelo [PowerShell Gallery](https://www.powershellgallery.com/packages/RepoSync):
+O módulo pode ser instalado pelo PowerShell Gallery, por um release do GitHub ou a partir do código-fonte. Quando instalado pelo PowerShell Gallery ou por um release, o módulo é carregado automaticamente no primeiro uso de qualquer um de seus comandos ou aliases, sem `Import-Module`.
+
+### PowerShell Gallery
 
 ```powershell
 Install-Module RepoSync -Scope CurrentUser
 ```
 
-A partir do código-fonte:
+Versões posteriores são instaladas com `Update-Module RepoSync`.
+
+### Release do GitHub
+
+Cada [release](https://github.com/cpzjunior/repo-sync/releases) inclui um arquivo `RepoSync-v<versão>.zip` contendo o módulo. O arquivo deve ser extraído em uma pasta `RepoSync/<versão>` dentro da pasta de módulos do usuário, em que `<versão>` corresponde à versão do release sem o prefixo `v`:
+
+```powershell
+$zip = "$HOME\Downloads\RepoSync-v1.0.0.zip"
+Unblock-File $zip   # somente Windows: remove a marcação de arquivos baixados da internet
+$modules = ($env:PSModulePath -split [System.IO.Path]::PathSeparator)[0]
+Expand-Archive $zip -DestinationPath (Join-Path $modules 'RepoSync/1.0.0')
+```
+
+A primeira entrada da `PSModulePath` é a pasta de módulos do usuário da edição do PowerShell em execução. O Windows PowerShell 5.1 e o PowerShell 7 utilizam pastas diferentes, portanto a instalação deve ser repetida em cada edição utilizada.
+
+### Código-Fonte
 
 ```powershell
 git clone https://github.com/cpzjunior/repo-sync.git
 Import-Module ./repo-sync/src/RepoSync
+```
+
+Nesse modo, o módulo deve ser importado em cada sessão.
+
+### Política de Execução
+
+No Windows, a política de execução padrão pode impedir o carregamento do módulo. A política `RemoteSigned` permite scripts locais e módulos instalados pelo PowerShell Gallery ou desbloqueados com `Unblock-File`:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+### Desinstalação
+
+- **PowerShell Gallery:** `Uninstall-Module RepoSync`.
+- **Release do GitHub:** remoção da pasta `RepoSync` da pasta de módulos do usuário:
+
+```powershell
+$modules = ($env:PSModulePath -split [System.IO.Path]::PathSeparator)[0]
+Remove-Item -Recurse (Join-Path $modules 'RepoSync')
 ```
 
 ## Localização dos Repositórios

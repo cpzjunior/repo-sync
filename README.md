@@ -1,7 +1,7 @@
 | 🇺🇸 [en](README.md) | 🇧🇷 [pt-BR](README.pt-BR.md) |
 |---|---|
 
-# repo-sync
+# Repo Sync
 
 A PowerShell module for managing multiple Git repositories at once: status overview, safe bulk pull, and detection of files that were neither committed nor ignored.
 
@@ -16,17 +16,54 @@ The module has no dependencies besides Git and runs on Windows PowerShell 5.1 an
 
 ## Installation
 
-From the [PowerShell Gallery](https://www.powershellgallery.com/packages/RepoSync):
+The module can be installed from the PowerShell Gallery, from a GitHub release, or from the source code. When installed from the PowerShell Gallery or from a release, the module is loaded automatically on the first use of any of its commands or aliases, without `Import-Module`.
+
+### PowerShell Gallery
 
 ```powershell
 Install-Module RepoSync -Scope CurrentUser
 ```
 
-From the source code:
+Later versions are installed with `Update-Module RepoSync`.
+
+### GitHub Release
+
+Each [release](https://github.com/cpzjunior/repo-sync/releases) includes a `RepoSync-v<version>.zip` file containing the module. The file must be extracted into a `RepoSync/<version>` folder inside the user module folder, where `<version>` matches the release version without the `v` prefix:
+
+```powershell
+$zip = "$HOME\Downloads\RepoSync-v1.0.0.zip"
+Unblock-File $zip   # Windows only: removes the mark of files downloaded from the internet
+$modules = ($env:PSModulePath -split [System.IO.Path]::PathSeparator)[0]
+Expand-Archive $zip -DestinationPath (Join-Path $modules 'RepoSync/1.0.0')
+```
+
+The first entry of `PSModulePath` is the user module folder of the running PowerShell edition. Windows PowerShell 5.1 and PowerShell 7 use different folders, so the installation must be repeated in each edition in use.
+
+### Source Code
 
 ```powershell
 git clone https://github.com/cpzjunior/repo-sync.git
 Import-Module ./repo-sync/src/RepoSync
+```
+
+In this mode, the module must be imported in every session.
+
+### Execution Policy
+
+On Windows, the default execution policy may prevent the module from loading. The `RemoteSigned` policy allows local scripts and modules installed from the PowerShell Gallery or unblocked with `Unblock-File`:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+### Uninstallation
+
+- **PowerShell Gallery:** `Uninstall-Module RepoSync`.
+- **GitHub release:** removal of the `RepoSync` folder from the user module folder:
+
+```powershell
+$modules = ($env:PSModulePath -split [System.IO.Path]::PathSeparator)[0]
+Remove-Item -Recurse (Join-Path $modules 'RepoSync')
 ```
 
 ## Repository Discovery
