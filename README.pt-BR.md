@@ -16,15 +16,7 @@ O módulo não possui dependências além do Git e é executado no Windows Power
 
 ## Instalação
 
-O módulo pode ser instalado pelo PowerShell Gallery, por um release do GitHub ou a partir do código-fonte. Quando instalado pelo PowerShell Gallery ou por um release, o módulo é carregado automaticamente no primeiro uso de qualquer um de seus comandos ou aliases, sem `Import-Module`.
-
-### PowerShell Gallery
-
-```powershell
-Install-Module RepoSync -Scope CurrentUser
-```
-
-Versões posteriores são instaladas com `Update-Module RepoSync`.
+O módulo pode ser instalado por um release do GitHub ou a partir do código-fonte. Quando instalado por um release, o módulo é carregado automaticamente no primeiro uso de qualquer um de seus comandos ou aliases, sem `Import-Module`.
 
 ### Release do GitHub
 
@@ -50,7 +42,7 @@ Nesse modo, o módulo deve ser importado em cada sessão.
 
 ### Política de Execução
 
-No Windows, a política de execução padrão pode impedir o carregamento do módulo. A política `RemoteSigned` permite scripts locais e módulos instalados pelo PowerShell Gallery ou desbloqueados com `Unblock-File`:
+No Windows, a política de execução padrão pode impedir o carregamento do módulo. A política `RemoteSigned` permite scripts locais e módulos desbloqueados com `Unblock-File`:
 
 ```powershell
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
@@ -58,7 +50,6 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 
 ### Desinstalação
 
-- **PowerShell Gallery:** `Uninstall-Module RepoSync`.
 - **Release do GitHub:** remoção da pasta `RepoSync` da pasta de módulos do usuário:
 
 ```powershell
@@ -236,18 +227,18 @@ A documentação completa de cada comando está disponível por meio de `Get-Hel
 
 ## Plugin para o Claude Code
 
-O repositório também é um marketplace de plugins do [Claude Code](https://code.claude.com). O plugin `reposync` ensina o Claude a usar o módulo: ele lê o status de todos os repositórios, executa o pull com as mesmas regras de fast-forward, explica os pulls que falharam antes de alterar qualquer coisa e analisa os arquivos não rastreados para sugerir entradas no `.gitignore`. O módulo deve estar instalado conforme descrito acima.
+O repositório também é um marketplace de plugins do [Claude Code](https://code.claude.com). O plugin `repo-sync` ensina o Claude a usar o módulo: ele lê o status de todos os repositórios, executa o pull com as mesmas regras de fast-forward, explica os pulls que falharam antes de alterar qualquer coisa e analisa os arquivos não rastreados para sugerir entradas no `.gitignore`. O módulo deve estar instalado conforme descrito acima.
 
 Em uma sessão do Claude Code:
 
 ```
 /plugin marketplace add cpzjunior/repo-sync
-/plugin install reposync@cpzjunior
+/plugin install repo-sync@repo-sync
 ```
 
-A partir daí, pedidos como "quais repositórios estão desatualizados?", "atualiza todos os meus repositórios" ou "o que eu esqueci de commitar?" utilizam o módulo. A skill também pode ser chamada diretamente com `/reposync:repos`.
+A partir daí, pedidos como "quais repositórios estão desatualizados?", "atualiza todos os meus repositórios" ou "o que eu esqueci de commitar?" utilizam o módulo. A skill também pode ser chamada diretamente com `/repo-sync:repos`.
 
-O Claude pede confirmação antes de fazer merge ou rebase, alterar um `.gitignore`, criar commits ou executar push. Em máquinas sem chave SSH do GitHub, defina `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` antes de adicionar o marketplace. As atualizações são recebidas com `/plugin marketplace update cpzjunior`, ou automaticamente quando a atualização automática é ativada para o marketplace em **Marketplaces**, no `/plugin`.
+O Claude pede confirmação antes de fazer merge ou rebase, alterar um `.gitignore`, criar commits ou executar push. Em máquinas sem chave SSH do GitHub, defina `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` antes de adicionar o marketplace. As atualizações são recebidas com `/plugin marketplace update repo-sync`, ou automaticamente quando a atualização automática é ativada para o marketplace em **Marketplaces**, no `/plugin`.
 
 ## Executando os Testes
 
@@ -266,7 +257,7 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-O workflow de release executa os testes, publica o módulo no PowerShell Gallery e cria o release correspondente no GitHub. A publicação no PowerShell Gallery requer o secret `PSGALLERY_API_KEY` no repositório.
+O workflow de release executa os testes e cria o release correspondente no GitHub.
 
 ## Roadmap
 

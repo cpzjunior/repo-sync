@@ -1,9 +1,7 @@
 name: Release
 
-# Push a tag like v0.1.0 to test, publish to the PowerShell Gallery and
-# create a GitHub release. The tag must match ModuleVersion in src/RepoSync/RepoSync.psd1.
-# Publishing needs the repository secret PSGALLERY_API_KEY; without it the
-# gallery step is skipped and only the GitHub release is created.
+# Push a tag like v0.1.0 to test and create a GitHub release.
+# The tag must match ModuleVersion in src/RepoSync/RepoSync.psd1.
 
 on:
   push:
@@ -41,17 +39,6 @@ jobs:
       - name: Test
         shell: pwsh
         run: ./build/test.ps1
-
-      - name: Publish to PowerShell Gallery
-        shell: pwsh
-        env:
-          PSGALLERY_API_KEY: ${{ secrets.PSGALLERY_API_KEY }}
-        run: |
-          if (-not $env:PSGALLERY_API_KEY) {
-            Write-Host '::warning::PSGALLERY_API_KEY is not set; skipping PowerShell Gallery publish.'
-            exit 0
-          }
-          Publish-PSResource -Path ./src/RepoSync -Repository PSGallery -ApiKey $env:PSGALLERY_API_KEY
 
       - name: Create GitHub release
         env:

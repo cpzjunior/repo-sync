@@ -10,7 +10,7 @@ RepoSync is a PowerShell module that finds the Git repositories below one or mor
 ## Setup
 
 1. **Pick a PowerShell.** Prefer `pwsh` (PowerShell 7). On Windows without it, use `powershell` (Windows PowerShell 5.1). Use a PowerShell tool if one is available. From a POSIX shell such as Git Bash, wrap the script in single quotes, as in `pwsh -Command '...'`, so the shell does not expand `$_`.
-2. **Check that the module is installed** with `Get-Module -ListAvailable RepoSync`. If it is missing, tell the user and ask before running `Install-Module RepoSync -Scope CurrentUser`. Git 2.11 or later must be on `PATH`.
+2. **Check that the module is installed** with `Get-Module -ListAvailable RepoSync`. If it is missing, tell the user to install it from a [GitHub release](https://github.com/cpzjunior/repo-sync/releases), as described in the README. Git 2.11 or later must be on `PATH`.
 3. **Keep the profile.** Do not pass `-NoProfile`, because users usually set `$env:REPOSYNC_PATH` in `$PROFILE`. When `REPOSYNC_PATH` is empty and the current folder is not the one that holds the repositories, ask which folders to use and pass them with `-Path`.
 
 ## Read results as JSON

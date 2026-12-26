@@ -16,15 +16,7 @@ The module has no dependencies besides Git and runs on Windows PowerShell 5.1 an
 
 ## Installation
 
-The module can be installed from the PowerShell Gallery, from a GitHub release, or from the source code. When installed from the PowerShell Gallery or from a release, the module is loaded automatically on the first use of any of its commands or aliases, without `Import-Module`.
-
-### PowerShell Gallery
-
-```powershell
-Install-Module RepoSync -Scope CurrentUser
-```
-
-Later versions are installed with `Update-Module RepoSync`.
+The module can be installed from a GitHub release or from the source code. When installed from a release, the module is loaded automatically on the first use of any of its commands or aliases, without `Import-Module`.
 
 ### GitHub Release
 
@@ -50,7 +42,7 @@ In this mode, the module must be imported in every session.
 
 ### Execution Policy
 
-On Windows, the default execution policy may prevent the module from loading. The `RemoteSigned` policy allows local scripts and modules installed from the PowerShell Gallery or unblocked with `Unblock-File`:
+On Windows, the default execution policy may prevent the module from loading. The `RemoteSigned` policy allows local scripts and modules unblocked with `Unblock-File`:
 
 ```powershell
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
@@ -58,7 +50,6 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 
 ### Uninstallation
 
-- **PowerShell Gallery:** `Uninstall-Module RepoSync`.
 - **GitHub release:** removal of the `RepoSync` folder from the user module folder:
 
 ```powershell
@@ -236,18 +227,18 @@ The complete documentation of each command is available through `Get-Help <comma
 
 ## Claude Code Plugin
 
-The repository is also a [Claude Code](https://code.claude.com) plugin marketplace. The `reposync` plugin teaches Claude to use the module: it reads the status of every repository, pulls them with the same fast-forward-only rules, explains failed pulls before touching anything and reviews untracked files to suggest `.gitignore` entries. The module must be installed as described above.
+The repository is also a [Claude Code](https://code.claude.com) plugin marketplace. The `repo-sync` plugin teaches Claude to use the module: it reads the status of every repository, pulls them with the same fast-forward-only rules, explains failed pulls before touching anything and reviews untracked files to suggest `.gitignore` entries. The module must be installed as described above.
 
 In a Claude Code session:
 
 ```
 /plugin marketplace add cpzjunior/repo-sync
-/plugin install reposync@cpzjunior
+/plugin install repo-sync@repo-sync
 ```
 
-After that, requests such as "which of my repos are behind?", "update all my repositories" or "what did I forget to commit?" use the module. The skill can also be called directly with `/reposync:repos`.
+After that, requests such as "which of my repos are behind?", "update all my repositories" or "what did I forget to commit?" use the module. The skill can also be called directly with `/repo-sync:repos`.
 
-Claude asks before merging, rebasing, editing a `.gitignore`, committing or pushing. On machines without a GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` before adding the marketplace. Updates are received with `/plugin marketplace update cpzjunior`, or automatically when auto-update is turned on for the marketplace under **Marketplaces** in `/plugin`.
+Claude asks before merging, rebasing, editing a `.gitignore`, committing or pushing. On machines without a GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` before adding the marketplace. Updates are received with `/plugin marketplace update repo-sync`, or automatically when auto-update is turned on for the marketplace under **Marketplaces** in `/plugin`.
 
 ## Running the Tests
 
@@ -266,7 +257,7 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-The release workflow runs the tests, publishes the module to the PowerShell Gallery, and creates the corresponding GitHub release. Publishing to the PowerShell Gallery requires the `PSGALLERY_API_KEY` repository secret.
+The release workflow runs the tests and creates the corresponding GitHub release.
 
 ## Roadmap
 

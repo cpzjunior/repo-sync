@@ -1,5 +1,5 @@
 {
-  "name": "reposync",
+  "name": "repo-sync",
   "description": "Teaches Claude to check, update and clean up many local Git repositories at once with the RepoSync PowerShell module: status overview, safe fast-forward pulls, forgotten changes and .gitignore suggestions.",
   "author": {
     "name": "Carlos Zanoveli"
