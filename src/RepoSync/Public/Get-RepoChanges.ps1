@@ -83,6 +83,7 @@ function Get-RepoChanges {
 
         [string[]]$Include,
 
+        [Alias('x')]
         [string[]]$Exclude,
 
         [Parameter(ParameterSetName = 'List')]

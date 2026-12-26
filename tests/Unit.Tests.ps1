@@ -27,7 +27,14 @@ Describe 'Module' {
         $status = (Get-Command Get-RepoStatus).Parameters
         $status['Fetch'].Aliases | Should -Contain 'f'
         $status['Depth'].Aliases | Should -Contain 'd'
-        (Get-Command Sync-Repo).Parameters['Depth'].Aliases | Should -Contain 'd'
+        $sync = (Get-Command Sync-Repo).Parameters
+        $sync['Depth'].Aliases | Should -Contain 'd'
+        $sync['SkipDirty'].Aliases | Should -Contain 's'
+        $sync['Quiet'].Aliases | Should -Contain 'q'
+
+        foreach ($name in 'Get-RepoStatus', 'Sync-Repo', 'Get-RepoChanges') {
+            (Get-Command $name).Parameters['Exclude'].Aliases | Should -Contain 'x'
+        }
 
         $changes = (Get-Command Get-RepoChanges).Parameters
         $changes['Staged'].Aliases | Should -Contain 's'

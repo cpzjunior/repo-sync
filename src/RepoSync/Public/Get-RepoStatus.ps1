@@ -67,6 +67,7 @@ function Get-RepoStatus {
 
         [string[]]$Include,
 
+        [Alias('x')]
         [string[]]$Exclude,
 
         [Alias('f')]

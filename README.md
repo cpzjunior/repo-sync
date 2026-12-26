@@ -23,10 +23,10 @@ The module can be installed from a GitHub release or from the source code. When 
 Each [release](https://github.com/cpzjunior/repo-sync/releases) includes a `RepoSync-v<version>.zip` file containing the module. The file must be extracted into a `RepoSync/<version>` folder inside the user module folder, where `<version>` matches the release version without the `v` prefix:
 
 ```powershell
-$zip = "$HOME\Downloads\RepoSync-v1.0.0.zip"
+$zip = "$HOME\Downloads\RepoSync-v1.1.0.zip"
 Unblock-File $zip   # Windows only: removes the mark of files downloaded from the internet
 $modules = ($env:PSModulePath -split [System.IO.Path]::PathSeparator)[0]
-Expand-Archive $zip -DestinationPath (Join-Path $modules 'RepoSync/1.0.0')
+Expand-Archive $zip -DestinationPath (Join-Path $modules 'RepoSync/1.1.0')
 ```
 
 The first entry of `PSModulePath` is the user module folder of the running PowerShell edition. Windows PowerShell 5.1 and PowerShell 7 use different folders, so the installation must be repeated in each edition in use.
@@ -96,7 +96,9 @@ Every command has a short alias, and the most frequent parameters have one-lette
 | Alias | Parameter | Commands |
 |---|---|---|
 | `-d` | `-Depth` | all |
+| `-x` | `-Exclude` | all |
 | `-f` | `-Fetch` | `Get-RepoStatus` |
+| `-s` / `-q` | `-SkipDirty` / `-Quiet` | `Sync-Repo` |
 | `-s` / `-m` / `-u` / `-c` | `-Staged` / `-Modified` / `-Untracked` / `-Conflicts` | `Get-RepoChanges` |
 | `-e` | `-ExpandDirectories` | `Get-RepoChanges` |
 | `-i` | `-SuggestIgnore` | `Get-RepoChanges` |
@@ -106,6 +108,7 @@ Combined with `REPOSYNC_PATH`, the daily commands are reduced to:
 ```powershell
 rs -f        # Get-RepoStatus -Fetch
 rsp          # Sync-Repo
+rsp -s       # Sync-Repo -SkipDirty
 rsc -u       # Get-RepoChanges -Untracked
 rsc -i       # Get-RepoChanges -SuggestIgnore
 ```
@@ -253,8 +256,8 @@ Run the static analysis (PSScriptAnalyzer) and the tests (Pester) from the repos
 Versions are published by creating a tag that matches the `ModuleVersion` field of `src/RepoSync/RepoSync.psd1`:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 The release workflow runs the tests and creates the corresponding GitHub release.

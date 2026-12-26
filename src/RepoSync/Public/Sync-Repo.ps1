@@ -60,6 +60,11 @@ function Sync-Repo {
         Same as Sync-Repo, using the command alias.
 
     .EXAMPLE
+        rsp -s -x 'legacy-*'
+
+        Same as Sync-Repo -SkipDirty -Exclude 'legacy-*', using the aliases.
+
+    .EXAMPLE
         Get-RepoStatus -Fetch | Where-Object Behind -gt 0 | Sync-Repo
 
         Pulls only the repositories that are behind.
@@ -83,10 +88,12 @@ function Sync-Repo {
 
         [string[]]$Include,
 
+        [Alias('x')]
         [string[]]$Exclude,
 
         [switch]$AllowMerge,
 
+        [Alias('s')]
         [switch]$SkipDirty,
 
         [ValidateRange(1, 64)]
@@ -97,6 +104,7 @@ function Sync-Repo {
 
         [switch]$PassThru,
 
+        [Alias('q')]
         [switch]$Quiet
     )
 

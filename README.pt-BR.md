@@ -23,10 +23,10 @@ O módulo pode ser instalado por um release do GitHub ou a partir do código-fon
 Cada [release](https://github.com/cpzjunior/repo-sync/releases) inclui um arquivo `RepoSync-v<versão>.zip` contendo o módulo. O arquivo deve ser extraído em uma pasta `RepoSync/<versão>` dentro da pasta de módulos do usuário, em que `<versão>` corresponde à versão do release sem o prefixo `v`:
 
 ```powershell
-$zip = "$HOME\Downloads\RepoSync-v1.0.0.zip"
+$zip = "$HOME\Downloads\RepoSync-v1.1.0.zip"
 Unblock-File $zip   # somente Windows: remove a marcação de arquivos baixados da internet
 $modules = ($env:PSModulePath -split [System.IO.Path]::PathSeparator)[0]
-Expand-Archive $zip -DestinationPath (Join-Path $modules 'RepoSync/1.0.0')
+Expand-Archive $zip -DestinationPath (Join-Path $modules 'RepoSync/1.1.0')
 ```
 
 A primeira entrada da `PSModulePath` é a pasta de módulos do usuário da edição do PowerShell em execução. O Windows PowerShell 5.1 e o PowerShell 7 utilizam pastas diferentes, portanto a instalação deve ser repetida em cada edição utilizada.
@@ -96,7 +96,9 @@ Todos os comandos possuem um alias curto, e os parâmetros mais frequentes possu
 | Alias | Parâmetro | Comandos |
 |---|---|---|
 | `-d` | `-Depth` | todos |
+| `-x` | `-Exclude` | todos |
 | `-f` | `-Fetch` | `Get-RepoStatus` |
+| `-s` / `-q` | `-SkipDirty` / `-Quiet` | `Sync-Repo` |
 | `-s` / `-m` / `-u` / `-c` | `-Staged` / `-Modified` / `-Untracked` / `-Conflicts` | `Get-RepoChanges` |
 | `-e` | `-ExpandDirectories` | `Get-RepoChanges` |
 | `-i` | `-SuggestIgnore` | `Get-RepoChanges` |
@@ -106,6 +108,7 @@ Em conjunto com a `REPOSYNC_PATH`, os comandos do dia a dia ficam reduzidos a:
 ```powershell
 rs -f        # Get-RepoStatus -Fetch
 rsp          # Sync-Repo
+rsp -s       # Sync-Repo -SkipDirty
 rsc -u       # Get-RepoChanges -Untracked
 rsc -i       # Get-RepoChanges -SuggestIgnore
 ```
@@ -253,8 +256,8 @@ Execute a análise estática (PSScriptAnalyzer) e os testes (Pester) a partir da
 As versões são publicadas por meio da criação de uma tag correspondente ao campo `ModuleVersion` de `src/RepoSync/RepoSync.psd1`:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 O workflow de release executa os testes e cria o release correspondente no GitHub.
